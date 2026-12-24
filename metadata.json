@@ -1,0 +1,6 @@
+{
+  "name": "Plantipedia Origins",
+  "description": "An interactive portal in the Plantipedia ecosystem exploring abiogenesis, the origins of life, and how flowering plants like the rose trace back 4 billion years to the first photosynthetic organisms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

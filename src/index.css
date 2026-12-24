@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F6F7F5;
+  --color-paper: #FFFFFF;
+  --color-stone-tint: #EDF0EC;
+  --color-hairline: #D7DDD8;
+  --color-ink: #141B17;
+  --color-ink-muted: #505C55;
+  --color-forest: #1B4D3E;
+  --color-forest-hover: #143A2F;
+  --color-teal: #0F5E63;
+  --color-ochre: #8C5820;
+  --color-rose-specimen: #9B3654;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+  }
+
+  html.dark {
+    background-color: #091310;
+    color: #E8F0EB;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom hairline scientific range slider */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: #D7DDD8;
+  outline: none;
+  cursor: pointer;
+}
+
+html.dark input[type="range"].lab-slider {
+  background: #223A30;
+}
+
+input[type="range"].lab-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.25);
+}
+
+html.dark input[type="range"].lab-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(79, 178, 134, 0.35);
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #1B4D3E;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(20, 27, 23, 0.3);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark input[type="range"].lab-slider::-webkit-slider-thumb {
+  background: #4FB286;
+  border-color: #0F1E18;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #1B4D3E;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(20, 27, 23, 0.3);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark input[type="range"].lab-slider::-moz-range-thumb {
+  background: #4FB286;
+  border-color: #0F1E18;
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animated flowing dashed path on SVG cladogram */
+@keyframes lineageFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.lineage-flow {
+  animation: lineageFlow 1.8s linear infinite;
+}
+
+/* Editorial drop cap for origin articles */
+.article-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  font-weight: 500;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.55rem;
+  margin-top: 0.25rem;
+  color: #1B4D3E;
+}
+
+html.dark .article-dropcap::first-letter {
+  color: #5EC295;
+}
